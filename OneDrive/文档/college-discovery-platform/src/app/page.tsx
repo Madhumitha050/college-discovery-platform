@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
 export default async function Home() {
@@ -17,19 +18,21 @@ export default async function Home() {
 
       <div className="grid md:grid-cols-2 gap-4">
         {colleges.map((college) => (
-          <div
+          <Link
             key={college.id}
-            className="border rounded-lg p-5 shadow"
+            href={`/college/${college.id}`}
           >
-            <h2 className="text-xl font-bold">
-              {college.name}
-            </h2>
+            <div className="border rounded-lg p-5 shadow hover:border-blue-500 hover:shadow-lg transition cursor-pointer">
+              <h2 className="text-xl font-bold">
+                {college.name}
+              </h2>
 
-            <p>{college.location}</p>
-            <p>Fees: ₹{college.fees}</p>
-            <p>⭐ {college.rating}</p>
-            <p>{college.description}</p>
-          </div>
+              <p>{college.location}</p>
+              <p>Fees: ₹{college.fees}</p>
+              <p>⭐ {college.rating}</p>
+              <p>{college.description}</p>
+            </div>
+          </Link>
         ))}
       </div>
     </main>
